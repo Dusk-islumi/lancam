@@ -1,0 +1,45 @@
+[package]
+name = "lancam"
+version = "0.2.0"
+edition = "2021"
+description = "Ultra-low-latency pure-LAN Windows ARM64-to-x64 virtual camera system-tray app (zero OBS GUI)"
+
+[[bin]]
+name = "lancam-rx"
+path = "src/bin/lancam-rx.rs"
+
+[[bin]]
+name = "lancam-tx"
+path = "src/bin/lancam-tx.rs"
+
+[dependencies]
+socket2 = { version = "0.5", features = ["all"] }
+zune-jpeg = "0.4"
+jpeg-encoder = "0.6"
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Media_DirectShow",
+    "Win32_Media_KernelStreaming",
+    "Win32_Media_MediaFoundation",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_Networking_WinSock",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Performance",
+    "Win32_System_Power",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = true

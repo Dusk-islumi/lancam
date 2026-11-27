@@ -1,0 +1,15 @@
+# Rust build artifacts
+/target
+**/*.rs.bk
+
+# Packaged local dist binaries & user launcher scripts (uploaded via GitHub Releases)
+/dist
+
+# Portable runtime config files (may contain user LAN IP)
+*.ini
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
